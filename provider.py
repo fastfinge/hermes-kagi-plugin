@@ -16,7 +16,8 @@ Config keys this provider responds to::
       extract_backend: "kagi"
       backend: "kagi"
 
-Env vars::
+Env vars (resolved through ``agent.web_search_provider.get_provider_env``, so a
+multiplexed gateway reads the served profile's key, never another profile's)::
 
     KAGI_API_KEY=...   # https://kagi.com/api/keys (required)
 """
@@ -27,7 +28,7 @@ import logging
 import os
 from typing import Any, Dict, List
 
-from agent.web_search_provider import WebSearchProvider
+from agent.web_search_provider import WebSearchProvider, get_provider_env
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +37,7 @@ def _kagi_request(endpoint: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     """POST to the Kagi v1 API and return the parsed JSON response."""
     import httpx
 
-    api_key = os.getenv("KAGI_API_KEY", "").strip()
+    api_key = get_provider_env("KAGI_API_KEY")
     if not api_key:
         raise ValueError(
             "KAGI_API_KEY environment variable not set. "
@@ -140,8 +141,8 @@ class KagiWebSearchProvider(WebSearchProvider):
         return "Kagi"
 
     def is_available(self) -> bool:
-        """Return True when ``KAGI_API_KEY`` is set to a non-empty value."""
-        return bool(os.getenv("KAGI_API_KEY", "").strip())
+        """Return True when ``KAGI_API_KEY`` resolves to a non-empty value."""
+        return bool(get_provider_env("KAGI_API_KEY"))
 
     def supports_search(self) -> bool:
         return True

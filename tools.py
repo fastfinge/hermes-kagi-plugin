@@ -8,8 +8,9 @@ that the standard Hermes web_search contract discards.
 from __future__ import annotations
 
 import logging
-import os
 from typing import Any, Dict, List
+
+from agent.web_search_provider import get_provider_env
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +19,7 @@ def _kagi_request(endpoint: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     """POST to the Kagi v1 API and return the parsed JSON response."""
     import httpx
 
-    api_key = os.getenv("KAGI_API_KEY", "").strip()
+    api_key = get_provider_env("KAGI_API_KEY")
     if not api_key:
         raise ValueError(
             "KAGI_API_KEY environment variable not set. "

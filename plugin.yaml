@@ -1,7 +1,19 @@
-name: web-kagi
-version: 1.1.0
-description: "Kagi web search, content extraction, and enriched search. Uses the Kagi v1 API (https://kagi.com/api/v1). Requires KAGI_API_KEY."
+name: web-kagi-enriched
+version: 1.2.0
+manifest_version: 2
+requires_hermes: ">=0.18.0"
+description: "Kagi web search and content extraction, plus a kagi_enriched_search tool that returns Kagi's full enrichment data (infoboxes, adjacent questions, related searches, interesting finds). Uses the Kagi v1 API (https://kagi.com/api/v1). Requires KAGI_API_KEY."
 author: Samuel Proulx
+license: MIT
+homepage: https://github.com/fastfinge/hermes-kagi-plugin
+tags: [web, search, kagi]
 kind: backend
 provides_web_providers:
   - kagi
+provides_tools:
+  - kagi_enriched_search
+requires_env:
+  - name: KAGI_API_KEY
+    description: "Kagi API key (paid, per-call billing)"
+    url: "https://kagi.com/api/keys"
+    secret: true
